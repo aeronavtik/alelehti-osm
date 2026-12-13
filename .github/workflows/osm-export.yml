@@ -22,7 +22,7 @@ concurrency:
 jobs:
   export:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     environment:
       name: github-pages
       url: ${{ steps.deploy3.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy1.outputs.page_url }}
@@ -43,7 +43,9 @@ jobs:
           # get адрес повторы: причина неудачи видна в аннотациях запуска
           get() {
             local code=0
-            curl -sSfL --retry "$2" --retry-delay 60 --retry-all-errors --connect-timeout 30 --max-time 1200 --speed-limit 100000 --speed-time 60 -o finland.osm.pbf "$1" || code=$?
+            # Раннер GitHub качает Финляндию ~550 КБ/с (13.12.2026: 780 МБ не уложились в 20 минут на 85 %): 45 минут на попытку,
+            # повтор докачивает файл (-C -), а не начинает заново
+            curl -sSfL -C - --retry "$2" --retry-delay 60 --retry-all-errors --connect-timeout 30 --max-time 2700 --speed-limit 100000 --speed-time 60 -o finland.osm.pbf "$1" || code=$?
             if [ "$code" -ne 0 ]; then echo "::warning::$1: curl $code"; fi
             return "$code"
           }
@@ -52,6 +54,7 @@ jobs:
           if [ -z "$files" ]; then echo "::warning::список файлов $base/ не загрузился"; fi
           for f in $files; do
             echo "::warning::finland-latest недоступен, пробую $f"
+            rm -f finland.osm.pbf   # недокачанный файл другой даты докачивать нельзя
             if get "$base/$f" 1; then exit 0; fi
           done
           # Geofabrik не отвечает (curl 7 — нет соединения ~6 минут: Эстония 28.11 и 06.12, Литва 02.12.2026): второй заход через
