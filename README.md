@@ -1,0 +1,31 @@
+# AleLehti OSM export (Финляндия)
+
+Ежедневная выгрузка из OpenStreetMap для [карты магазинов](https://alelehti.fi/kaupat/) сайта AleLehti (alelehti.fi): продуктовые магазины
+и торговые центры, аптеки и магазины товаров для дома, ремонта и авто, ориентиры (вокзалы, автовокзалы, рынки, ратуши, больницы,
+почта, церкви, музеи) и автоматы приёма тары (pullonpalautusautomaatit) — только Финляндия с Аландами, обрезка по официальной границе.
+
+Копия [aeronavtik/malacena-osm](https://github.com/aeronavtik/malacena-osm) (выгрузка malacena.pl) с финскими
+границей (`ISO3166-1=FI`), тегами `name:fi` / `name:sv` и сетями (спорт и электроника: Intersport, Clas Ohlson, Biltema, Jula, Motonet, Puuilo, Rusta, Tokmanni).
+
+Зачем: все точки карты alelehti.fi берутся из OSM (сайты сетей не обходим). Без выгрузки сайт ходит в общие серверы
+Overpass по 8 прямоугольникам, а они часто перегружены (13.12.2026 первый импорт так и не прошёл).
+
+Каждую ночь (00:45 UTC) GitHub Actions:
+
+1. скачивает свежую выгрузку Финляндии с [Geofabrik](https://download.geofabrik.de/europe/finland.html) (~600 МБ);
+2. вырезает Финляндию по границе и оставляет нужные объекты утилитой [osmium](https://osmcode.org/osmium-tool/);
+3. `build.php` пишет файлы в формате ответа Overpass API (`food.json`, `other.json`, `places.json`, `meta.json`);
+4. публикует их на GitHub Pages.
+
+Если объектов подозрительно мало (продуктовых меньше 2 500 или прочих меньше 1 000), выгрузка не публикуется,
+и на Pages остаются вчерашние файлы.
+
+## Настройка (один раз)
+
+1. Создайте на GitHub **публичный** репозиторий `alelehti-osm` и загрузите в него содержимое этой папки, включая `.github/`.
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. **Actions → OSM export → Run workflow** — первый запуск вручную.
+4. Проверьте, что открывается `https://aeronavtik.github.io/alelehti-osm/meta.json`.
+
+Сайт ищет выгрузку по этому адресу сам (`OsmData::exportUrl`, настройка `stores.osm_export` его меняет). Пока
+адрес не отвечает, импорт идёт через Overpass; когда выгрузка появится — OSM обновляется каждую ночь.
