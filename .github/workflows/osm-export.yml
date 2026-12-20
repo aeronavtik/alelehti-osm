@@ -108,6 +108,7 @@ jobs:
           mkdir -p out
           php build.php features filtered.geojsonseq out
           touch out/.nojekyll
+          cp index.html out/   # финская страница с описанием выгрузки (20.12.2026)
 
       - name: Add building addresses to shops without a house number
         if: steps.download.outputs.skip != 'true'

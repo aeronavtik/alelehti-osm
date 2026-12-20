@@ -1,5 +1,10 @@
 # AleLehti OSM export (Финляндия)
 
+Suomen kauppojen viikoittainen poiminta OpenStreetMapista [AleLehden kauppakarttaa](https://alelehti.fi/kaupat/) varten:
+ruokakaupat ja kauppakeskukset, apteekit, erikoisliikkeet, maamerkit ja pullonpalautusautomaatit. Tiedostot ovat GitHub Pagesissa
+Overpass API:n vastauksen muodossa, kuvaus: https://aeronavtik.github.io/alelehti-osm/. Tiedot © OpenStreetMapin tekijät, ODbL.
+[AleLehti](https://alelehti.fi/) kokoaa suomalaisten kauppaketjujen tarjouslehdet yhteen paikkaan.
+
 Еженедельная выгрузка из OpenStreetMap для [карты магазинов](https://alelehti.fi/kaupat/) сайта AleLehti (alelehti.fi): продуктовые магазины
 и торговые центры, аптеки и магазины товаров для дома, ремонта и авто, ориентиры (вокзалы, автовокзалы, рынки, ратуши, больницы,
 почта, церкви, музеи) и автоматы приёма тары (pullonpalautusautomaatit) — только Финляндия с Аландами, обрезка по официальной границе.

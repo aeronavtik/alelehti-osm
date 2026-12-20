@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suomen kaupat OpenStreetMapista – AleLehden kauppakartan aineisto</title>
+<meta name="description" content="Viikoittain päivittyvä poiminta Suomen ruokakaupoista, apteekeista ja erikoisliikkeistä OpenStreetMapista. Aineisto on AleLehden kauppakartan pohja.">
+<style>
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#222;max-width:46rem;margin:0 auto;padding:2rem 1.2rem}
+h1{font-size:1.6rem;line-height:1.3}
+code{background:#f2f2f2;padding:.1em .3em;border-radius:3px}
+a{color:#0b6b3a}
+footer{margin-top:3rem;font-size:.9rem;color:#666}
+</style>
+</head>
+<body>
+<h1>Suomen kaupat OpenStreetMapista</h1>
+
+<p>Tällä sivulla on <a href="https://alelehti.fi/kaupat/">AleLehden kauppakartan</a> lähtöaineisto. Se on poiminta
+OpenStreetMapista: ruokakaupat ja kauppakeskukset, apteekit, rauta-, sisustus-, urheilu- ja autoliikkeet sekä
+pullonpalautusautomaatit koko Suomesta Ahvenanmaa mukaan lukien.</p>
+
+<p id="meta">Poiminta tehdään kerran viikossa.</p>
+
+<h2>Tiedostot</h2>
+<ul>
+<li><a href="meta.json"><code>meta.json</code></a> – poiminnan ajankohta ja kohteiden määrät</li>
+<li><a href="food.json"><code>food.json</code></a> – ruokakaupat ja kauppakeskukset</li>
+<li><a href="other.json"><code>other.json</code></a> – apteekit ja erikoisliikkeet</li>
+<li><a href="places.json"><code>places.json</code></a> – maamerkit (asemat, torit, sairaalat, kirkot, museot) ja pullonpalautusautomaatit</li>
+</ul>
+<p>Tiedostot ovat samassa muodossa kuin Overpass API:n vastaus. Jos kaupalta puuttuu talon numero, siihen on lisätty
+sen rakennuksen osoite, jonka sisällä kauppa on.</p>
+
+<h2>Virheet ja korjaukset</h2>
+<p>Väärän aukioloajan, osoitteen tai jo suljetun kaupan voi korjata suoraan
+<a href="https://www.openstreetmap.org/">OpenStreetMapissa</a>. Korjaus näkyy kauppakartalla seuraavan poiminnan jälkeen,
+yleensä viikon sisällä.</p>
+
+<h2>Missä aineistoa käytetään</h2>
+<p><a href="https://alelehti.fi/">AleLehti</a> kokoaa suomalaisten kauppaketjujen tarjouslehdet yhteen paikkaan. Kauppakartalta
+näkee lähimmät myymälät ja niiden aukioloajat.</p>
+
+<p>Poiminnan koodi: <a href="https://github.com/aeronavtik/alelehti-osm">github.com/aeronavtik/alelehti-osm</a>.</p>
+
+<footer>Tiedot © <a href="https://www.openstreetmap.org/copyright">OpenStreetMapin tekijät</a>, lisenssi ODbL.</footer>
+
+<script>
+fetch('meta.json').then(function (r) { return r.json(); }).then(function (m) {
+  var d = new Date(m.generated), c = m.counts || {}, n = function (x) { return (x || 0).toLocaleString('fi-FI'); };
+  document.getElementById('meta').textContent = 'Viimeisin poiminta ' + d.toLocaleDateString('fi-FI') + ': ruokakauppoja ja kauppakeskuksia '
+    + n(c.food) + ', muita liikkeitä ' + n(c.other) + ', maamerkkejä ja automaatteja ' + n(c.places) + '. Poiminta tehdään kerran viikossa.';
+}).catch(function () {});
+</script>
+</body>
+</html>
