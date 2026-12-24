@@ -1,5 +1,5 @@
 # Еженедельная выгрузка магазинов, аптек, торговых центров и ориентиров Финляндии из OpenStreetMap
-# для карты магазинов alelehti.fi (копия workflow aeronavtik/malacena-osm с финскими данными, 13.12.2026). Результат публикуется на GitHub Pages:
+# для карты магазинов alelehti.fi (копия workflow aeronavtik/promolet-pl-osm с финскими данными, 13.12.2026). Результат публикуется на GitHub Pages:
 #   https://<пользователь>.github.io/<репозиторий>/meta.json, food.json, other.json, places.json
 
 name: OSM export

@@ -2,14 +2,14 @@
 
 Suomen kauppojen viikoittainen poiminta OpenStreetMapista [AleLehden kauppakarttaa](https://alelehti.fi/kaupat/) varten:
 ruokakaupat ja kauppakeskukset, apteekit, erikoisliikkeet, maamerkit ja pullonpalautusautomaatit. Tiedostot ovat GitHub Pagesissa
-Overpass API:n vastauksen muodossa, kuvaus: https://aeronavtik.github.io/alelehti-osm/. Tiedot © OpenStreetMapin tekijät, ODbL.
+Overpass API:n vastauksen muodossa, kuvaus: https://aeronavtik.github.io/promolet-fi-osm/. Tiedot © OpenStreetMapin tekijät, ODbL.
 [AleLehti](https://alelehti.fi/) kokoaa suomalaisten kauppaketjujen tarjouslehdet yhteen paikkaan.
 
 Еженедельная выгрузка из OpenStreetMap для [карты магазинов](https://alelehti.fi/kaupat/) сайта AleLehti (alelehti.fi): продуктовые магазины
 и торговые центры, аптеки и магазины товаров для дома, ремонта и авто, ориентиры (вокзалы, автовокзалы, рынки, ратуши, больницы,
 почта, церкви, музеи) и автоматы приёма тары (pullonpalautusautomaatit) — только Финляндия с Аландами, обрезка по официальной границе.
 
-Копия [aeronavtik/malacena-osm](https://github.com/aeronavtik/malacena-osm) (выгрузка malacena.pl) с финскими
+Копия [aeronavtik/promolet-pl-osm](https://github.com/aeronavtik/promolet-pl-osm) (выгрузка malacena.pl) с финскими
 границей (`ISO3166-1=FI`), тегами `name:fi` / `name:sv` и сетями (спорт и электроника: Intersport, Clas Ohlson, Biltema, Jula, Motonet, Puuilo, Rusta, Tokmanni).
 
 Зачем: все точки карты alelehti.fi берутся из OSM (сайты сетей не обходим). Без выгрузки сайт ходит в общие серверы
@@ -27,10 +27,10 @@ Overpass по 8 прямоугольникам, а они часто перег�
 
 ## Настройка (один раз)
 
-1. Создайте на GitHub **публичный** репозиторий `alelehti-osm` и загрузите в него содержимое этой папки, включая `.github/`.
+1. Создайте на GitHub **публичный** репозиторий `promolet-fi-osm` и загрузите в него содержимое этой папки, включая `.github/`.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 3. **Actions → OSM export → Run workflow** — первый запуск вручную.
-4. Проверьте, что открывается `https://aeronavtik.github.io/alelehti-osm/meta.json`.
+4. Проверьте, что открывается `https://aeronavtik.github.io/promolet-fi-osm/meta.json`.
 
 Сайт ищет выгрузку по этому адресу сам (`OsmData::exportUrl`, настройка `stores.osm_export` его меняет). Пока
 адрес не отвечает, импорт идёт через Overpass; когда выгрузка появится — сайт загружает каждый новый выпуск (раз в неделю).

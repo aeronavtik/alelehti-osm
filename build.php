@@ -2,7 +2,7 @@
 
 /*
  Постобработка выгрузки OpenStreetMap для карты магазинов alelehti.fi (запускается в GitHub Actions).
- Копия build.php из aeronavtik/malacena-osm с финскими границей, тегами и сетями (13.12.2026).
+ Копия build.php из aeronavtik/promolet-pl-osm с финскими границей, тегами и сетями (13.12.2026).
 
  php build.php border border.geojson border-fi.geojson
      Из полигонов, выгруженных osmium, оставляет границу Финляндии (ISO3166-1=FI) одним объектом — для osmium extract.

@@ -1,13 +1,13 @@
 {
     "$schema": "https://raw.githubusercontent.com/taginfo/taginfo-projects/master/taginfo-project-schema.json",
     "data_format": 1,
-    "data_url": "https://raw.githubusercontent.com/aeronavtik/alelehti-osm/main/taginfo.json",
+    "data_url": "https://raw.githubusercontent.com/aeronavtik/promolet-fi-osm/main/taginfo.json",
     "data_updated": "20261220T104930Z",
     "project": {
         "name": "AleLehti store map",
         "description": "Map of grocery stores, pharmacies, hardware stores and shopping centres in Finland, with opening hours and links to the chains' weekly flyers.",
         "project_url": "https://alelehti.fi/kaupat/",
-        "doc_url": "https://github.com/aeronavtik/alelehti-osm#readme",
+        "doc_url": "https://github.com/aeronavtik/promolet-fi-osm#readme",
         "icon_url": "https://alelehti.fi/templates/tmpl/images/favicons/favicon-16x16.png",
         "contact_name": "AleLehti",
         "contact_email": "support@alelehti.fi"
