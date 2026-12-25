@@ -1,7 +1,7 @@
 <?php
 
 /*
- Постобработка выгрузки OpenStreetMap для карты магазинов alelehti.fi (запускается в GitHub Actions).
+ Постобработка выгрузки OpenStreetMap для карты магазинов promolet.fi (запускается в GitHub Actions).
  Копия build.php из aeronavtik/promolet-pl-osm с финскими границей, тегами и сетями (13.12.2026).
 
  php build.php border border.geojson border-fi.geojson
@@ -355,7 +355,7 @@ $counts = [];
 foreach ($out as $set => $elements) {
     $counts[$set] = count($elements);
     file_put_contents(rtrim($output, '/')."/{$set}.json", json_encode([
-        'generator' => 'AleLehti OSM export',
+        'generator' => 'Promolet.fi OSM export',
         'osm3s' => ['timestamp_osm_base' => $stamp, 'copyright' => 'The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.'],
         'elements' => $elements,
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));

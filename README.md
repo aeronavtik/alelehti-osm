@@ -1,18 +1,18 @@
-# AleLehti OSM export (Финляндия)
+# Promolet.fi OSM export (Финляндия)
 
-Suomen kauppojen viikoittainen poiminta OpenStreetMapista [AleLehden kauppakarttaa](https://alelehti.fi/kaupat/) varten:
+Suomen kauppojen viikoittainen poiminta OpenStreetMapista [Promolet.fi-palvelun kauppakarttaa](https://promolet.fi/kaupat/) varten:
 ruokakaupat ja kauppakeskukset, apteekit, erikoisliikkeet, maamerkit ja pullonpalautusautomaatit. Tiedostot ovat GitHub Pagesissa
 Overpass API:n vastauksen muodossa, kuvaus: https://aeronavtik.github.io/promolet-fi-osm/. Tiedot © OpenStreetMapin tekijät, ODbL.
-[AleLehti](https://alelehti.fi/) kokoaa suomalaisten kauppaketjujen tarjouslehdet yhteen paikkaan.
+[Promolet.fi](https://promolet.fi/) kokoaa suomalaisten kauppaketjujen tarjouslehdet yhteen paikkaan.
 
-Еженедельная выгрузка из OpenStreetMap для [карты магазинов](https://alelehti.fi/kaupat/) сайта AleLehti (alelehti.fi): продуктовые магазины
+Еженедельная выгрузка из OpenStreetMap для [карты магазинов](https://promolet.fi/kaupat/) сайта Promolet.fi: продуктовые магазины
 и торговые центры, аптеки и магазины товаров для дома, ремонта и авто, ориентиры (вокзалы, автовокзалы, рынки, ратуши, больницы,
 почта, церкви, музеи) и автоматы приёма тары (pullonpalautusautomaatit) — только Финляндия с Аландами, обрезка по официальной границе.
 
-Копия [aeronavtik/promolet-pl-osm](https://github.com/aeronavtik/promolet-pl-osm) (выгрузка malacena.pl) с финскими
+Копия [aeronavtik/promolet-pl-osm](https://github.com/aeronavtik/promolet-pl-osm) (выгрузка promolet.pl) с финскими
 границей (`ISO3166-1=FI`), тегами `name:fi` / `name:sv` и сетями (спорт и электроника: Intersport, Clas Ohlson, Biltema, Jula, Motonet, Puuilo, Rusta, Tokmanni).
 
-Зачем: все точки карты alelehti.fi берутся из OSM (сайты сетей не обходим). Без выгрузки сайт ходит в общие серверы
+Зачем: все точки карты promolet.fi берутся из OSM (сайты сетей не обходим). Без выгрузки сайт ходит в общие серверы
 Overpass по 8 прямоугольникам, а они часто перегружены (13.12.2026 первый импорт так и не прошёл).
 
 Каждую ночь (00:45 UTC) GitHub Actions:
